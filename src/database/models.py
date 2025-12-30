@@ -22,9 +22,9 @@ class Job(Base):
     company = Column(String(255), nullable=False)
     company_industry = Column(String(100))  # tech, healthcare, finance, hr_tech
     company_size = Column(String(50))  # startup, mid-market, enterprise
-    location = Column(String(255))
+    location = Column(Text)  # Can be very long for remote jobs listing all states
     description = Column(Text)
-    posted_date = Column(Date)
+    posted_date = Column(DateTime)  # Changed to DateTime to handle timestamps
     scraped_date = Column(DateTime, default=datetime.utcnow)
     source = Column(String(50))  # greenhouse, lever
     source_url = Column(String(1000))
