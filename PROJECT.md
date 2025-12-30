@@ -1,8 +1,8 @@
 # HR Skills Tracker
 
-**Status:** Phase 1 - Project Setup
+**Status:** Phase 2 - Data Collection (In Progress)
 **Portfolio:** austinrose.io
-**GitHub:** TBD
+**GitHub:** https://github.com/austinjamesrose/hr-skills-tracker
 
 ---
 
@@ -29,132 +29,182 @@ Produce authoritative analysis on **how People Analytics is evolving** - with fo
 | Written Report | Not started |
 | Shareable Data Cards | Not started |
 | Jupyter Notebooks | Not started |
-| GitHub Repository | Not started |
+| GitHub Repository | **Created** |
 
 ---
 
-## Todo List
+## Progress Summary
 
-### Phase 1: Project Setup (Current)
+### Phase 1: Project Setup ✅ COMPLETE
 
-- [ ] Create GitHub repository
-- [ ] Set up project structure
-  - [ ] `src/scrapers/`
-  - [ ] `src/database/`
-  - [ ] `src/extraction/`
-  - [ ] `notebooks/`
-  - [ ] `app/`
-- [ ] Create virtual environment
-- [ ] Install dependencies
-- [ ] Set up PostgreSQL database
-- [ ] Build first Greenhouse scraper
-- [ ] Test on 1-2 companies
-- [ ] Create first Jupyter notebook
+- [x] Create GitHub repository
+- [x] Set up project structure
+  - [x] `src/scrapers/` - Greenhouse + Lever scrapers
+  - [x] `src/database/` - PostgreSQL models + connection
+  - [x] `src/extraction/` - (placeholder)
+  - [x] `notebooks/` - (placeholder)
+  - [x] `app/` - (placeholder)
+- [x] Create virtual environment
+- [x] Install dependencies
+- [x] Set up PostgreSQL database (4 tables: jobs, job_skills, ai_mentions, skills_taxonomy)
+- [x] Build Greenhouse scraper
+- [x] Test scraper - successfully scraped and stored jobs
 
-### Phase 2: Expand Scraping + Company Enrichment
+### Phase 2: Expand Scraping + Company Diversity 🔄 IN PROGRESS
 
-- [ ] Add Lever job board scraper
+- [x] Add Lever job board scraper
+- [x] Build list of 100+ diverse companies (111 companies across 17 industries)
+- [x] Auto-tag role levels (analyst/manager/director/vp)
+- [x] Create bulk scraping script with progress tracking
+- [ ] Run full scrape with strict People Analytics filter
 - [ ] Integrate company classification API (Crunchbase or similar)
-- [ ] Auto-tag role levels (analyst/manager/director)
 - [ ] Begin historical data collection (Wayback Machine)
-- [ ] Collect 200+ jobs
 
-### Phase 3: Skill Extraction Pipeline
+### Phase 3-7: Not Started
 
-- [ ] Build skill taxonomy (~100 skills)
-- [ ] Keyword/regex extraction (baseline)
-- [ ] Add spaCy NER for improved extraction
-- [ ] Create AI-specific detection
-- [ ] Tag all jobs with extracted skills
+---
 
-### Phase 4: Advanced NLP
+## Current Company Coverage
 
-- [ ] Add sentence-transformers for embeddings
-- [ ] Discover unanticipated skills
-- [ ] Build hybrid extraction pipeline
-- [ ] Normalize skills to canonical names
+**111 companies across 17 industries:**
 
-### Phase 5: Analysis & Insights
-
-- [ ] Skill frequency by role level and industry
-- [ ] AI trend analysis (mentions over time)
-- [ ] Industry skill profiles
-- [ ] Role progression map
-- [ ] Tool/platform market share
-
-### Phase 6: Dashboard & Report
-
-- [ ] Build Skill Rankings page
-- [ ] Build AI Tracker page
-- [ ] Build Industry Profiles page
-- [ ] Build Career Ladder page
-- [ ] Write narrative report
-- [ ] Create audience-specific recommendations
-
-### Phase 7: Polish & Launch
-
-- [ ] Deploy Streamlit to cloud
-- [ ] Create shareable data cards
-- [ ] Link from austinrose.io
-- [ ] Set up automated weekly collection
+| Industry | Companies |
+|----------|-----------|
+| tech_large | 12 (Stripe, Airbnb, Reddit, Discord, Roblox, Spotify, Palantir...) |
+| tech_growth | 12 (Figma, Airtable, Vercel, GitLab, Postman...) |
+| fintech | 15 (Brex, Robinhood, Plaid, Nubank, Adyen...) |
+| healthcare | 12 (Oscar, Modern Health, Zocdoc, Ro...) |
+| data_infra | 9 (Databricks, Datadog, MongoDB, Fivetran...) |
+| enterprise_saas | 9 (Klaviyo, Braze, Intercom, Okta...) |
+| edtech | 7 (Coursera, Udemy, Duolingo...) |
+| logistics | 6 (Flexport, Project44, Shippo...) |
+| gaming_media | 5 (Epic Games, Unity, Vimeo...) |
+| ecommerce_retail | 5 (Squarespace, Faire...) |
+| hr_tech | 4 (Lattice, Gusto, Greenhouse...) |
+| autonomous_vehicles | 4 (Waymo, Zoox, Nuro...) |
+| travel | 3 (TripAdvisor, Skyscanner...) |
+| climate_energy | 3 (Watershed, Sunnova...) |
+| proptech | 2 (Opendoor, Knock) |
+| security | 2 (Bitwarden, Root Insurance) |
+| consulting | 1 (TCS) |
 
 ---
 
 ## Technical Stack
 
-| Layer | Tool |
-|-------|------|
-| Language | Python 3.11+ |
-| Web scraping | BeautifulSoup + requests |
-| Storage | PostgreSQL |
-| NLP (simple) | regex + keyword matching |
-| NLP (advanced) | spaCy + sentence-transformers |
-| Analysis | pandas, jupyter |
-| Visualization | Streamlit + Plotly |
-| Automation | GitHub Actions |
+| Layer | Tool | Status |
+|-------|------|--------|
+| Language | Python 3.14 | ✅ |
+| Web scraping | BeautifulSoup + requests | ✅ |
+| Storage | PostgreSQL 16 | ✅ |
+| NLP (simple) | regex + keyword matching | Not started |
+| NLP (advanced) | spaCy + sentence-transformers | Not started |
+| Analysis | pandas, jupyter | Installed |
+| Visualization | Streamlit + Plotly | Installed |
+| Automation | GitHub Actions | Not started |
 
 ---
 
-## Data Targets
+## Database Schema
 
-### Industries
-- Tech (Google, Meta, Stripe, Airbnb, Uber, Netflix, Spotify)
-- Healthcare (UnitedHealth, CVS, Kaiser, Cigna, Optum)
-- Financial Services (Goldman Sachs, JPMorgan, Citadel, Blackrock)
-- HR Tech (Workday, Lattice, Rippling, Gusto, Deel)
+```sql
+jobs (id, external_id, title, company, company_industry, company_size,
+      location, description, posted_date, scraped_date, source,
+      source_url, salary_min, salary_max, is_remote, role_level)
 
-### Role Levels
-- Analyst
-- Manager
-- Director
-- VP
+job_skills (id, job_id, skill_name, skill_category, extraction_method, confidence)
+
+ai_mentions (id, job_id, mention_type, mention_text, context)
+
+skills_taxonomy (id, canonical_name, category)
+```
 
 ---
 
-## Success Metrics
+## Files Created
 
-| Metric | Target | Current |
-|--------|--------|---------|
-| Job postings | 500+ | 0 |
-| Industries covered | 3 | 0 |
-| Role levels | 3+ | 0 |
-| Skills identified | 50+ | 0 |
-| Extraction accuracy | 80%+ | TBD |
-| Shareable data cards | 5+ | 0 |
+```
+project-hr-skills/
+├── CLAUDE.md                    # Context for Claude
+├── PROJECT.md                   # This file - progress tracking
+├── README.md                    # Public documentation
+├── requirements.txt             # Python dependencies
+├── .gitignore
+├── .env                         # Local config (not in git)
+├── .env.example                 # Config template
+├── src/
+│   ├── __init__.py
+│   ├── config.py                # 111 companies, keywords
+│   ├── database/
+│   │   ├── __init__.py
+│   │   ├── connection.py        # SQLAlchemy session
+│   │   └── models.py            # Job, JobSkill, AIMention tables
+│   ├── scrapers/
+│   │   ├── __init__.py
+│   │   ├── base.py              # Base scraper with rate limiting
+│   │   ├── greenhouse.py        # Greenhouse API scraper
+│   │   ├── lever.py             # Lever API scraper
+│   │   └── bulk_scrape.py       # Bulk collection script
+│   └── extraction/
+│       └── __init__.py
+├── notebooks/
+├── app/
+│   └── pages/
+└── data/
+    └── .gitkeep
+```
 
 ---
 
 ## Session Log
 
-### Session 1 - Project Planning
-**Date:** 2025-01-XX
-**Completed:**
-- Defined project vision and analytical goals
-- Identified target audience (job seekers, hiring managers, HR leaders, executives)
-- Selected technical stack
-- Created project plan
+### Session 1 - Dec 29, 2024
+**Duration:** ~2 hours
 
-**Next:**
-- Create GitHub repo
-- Set up project structure
-- Install dependencies
+**Completed:**
+1. Project planning and interview
+   - Defined analytical goals (how PA field is evolving)
+   - Identified target audience (job seekers, hiring managers, HR leaders)
+   - Selected tech stack (Python, PostgreSQL, Streamlit)
+
+2. Phase 1: Project Setup
+   - Created GitHub repo: github.com/austinjamesrose/hr-skills-tracker
+   - Set up project structure
+   - Installed PostgreSQL 16 via Homebrew
+   - Created database with 4 tables
+   - Built and tested Greenhouse scraper
+
+3. Phase 2: Data Collection (partial)
+   - Built Lever scraper
+   - Discovered 111 working companies across 17 industries
+   - Created bulk scraping script
+   - Initially collected 2,692 jobs from 18 companies
+   - Expanded to 111 diverse companies for better coverage
+
+**Left off:**
+- Ready to run bulk scrape with strict People Analytics filtering
+- Command: `python -m src.scrapers.bulk_scrape`
+
+**Next session:**
+1. Run full scrape on 111 companies with PA filter
+2. Begin Phase 3: Skill Extraction
+3. Build skill taxonomy
+4. Tag jobs with extracted skills
+
+---
+
+## Quick Start (Next Session)
+
+```bash
+cd /Users/austin/playground/project-hr-skills
+source venv/bin/activate
+
+# Run the bulk scraper (strict PA filter)
+python -m src.scrapers.bulk_scrape
+
+# Or with --all flag to get ALL jobs (broader dataset)
+python -m src.scrapers.bulk_scrape --all
+
+# Check database
+psql hr_skills -c "SELECT company_industry, COUNT(*) FROM jobs GROUP BY company_industry;"
+```
